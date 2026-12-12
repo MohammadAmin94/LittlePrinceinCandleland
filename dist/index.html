@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#061944">
+<meta name="description" content="در یک دقیقه به پرسش‌های بازار مالی جواب بده، کندل‌ها را اهلی کن و رکوردت را به اشتراک بگذار.">
+<title>شازده کوچولو در سرزمین کندل‌ها</title>
+<link rel="icon" href="assets/star.svg">
+<link rel="preload" href="assets/heading.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="gold" x2="0.35" y2="1"><stop stop-color="#fff5a8"/><stop offset=".46" stop-color="#ffce41"/><stop offset="1" stop-color="#ed8410"/></linearGradient>
+<symbol id="cup" viewBox="0 0 32 32"><g stroke="#ffbf3e" stroke-width="2.5" stroke-linejoin="round" fill="none"><path d="M8 6H2q0 11 10 11M24 6h6q0 11-10 11M16 19v7M10 28h12"/></g><path fill="url(#gold)" d="M6 3H26q0 18-10 18T6 3M11 25q5-4 10 0v3H11z"/><path fill="#fff6a2" d="M7 3h18v2H7zm2 3h2l2 10q-3-3-4-10"/><path d="m16 6 1.5 3.5 3.7.4-2.8 2.6.7 3.5-3.1-1.6-3.1 1.6.7-3.5-2.8-2.6 3.7-.4Z" fill="#bf6611"/></symbol>
+<symbol id="coin" viewBox="0 0 32 32"><circle cx="16" cy="17" r="14" fill="#be620b"/><circle cx="16" cy="15" r="14" fill="url(#gold)"/><circle cx="16" cy="15" r="10.9" fill="#f3a215" stroke="#ffe075" stroke-width="1.6"/><path d="m16 6.7 2.3 5.5 6 .5-4.5 4 1.4 5.9-5.2-3.2-5.2 3.2 1.4-5.9-4.5-4 6-.5Z" fill="#fff29d"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.4a9 9 0 0 1 0 13.2"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4M3 15h5v5m8 0v-5h5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4.8Q5 1 8.6 3l12 7q3.4 2 0 4l-12 7Q5 23 5 19.2Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5q0-2 2-2h1q2 0 2 2v14q0 2-2 2H7q-2 0-2-2zm9 0q0-2 2-2h1q2 0 2 2v14q0 2-2 2h-1q-2 0-2-2z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="ico-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m0 10-6-3"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="ico-restart" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.4 8M3 4v6h6"/></symbol>
+<symbol id="homeico" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3Z"/></symbol>
+<symbol id="east" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="3.3"/></symbol>
+<symbol id="spark" viewBox="0 0 40 48"><path d="M20 0C22 19 24 21 40 24 24 26 22 29 20 48 18 29 16 26 0 24 16 21 18 19 20 0" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<main id="stage">
+  <img id="sky" src="assets/sky.webp" alt="">
+  <canvas id="world" aria-label="سیاره و مسیر شازده کوچولو"></canvas>
+  <div id="cover">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="assets/phone.webp"><img src="assets/art.webp" alt="شازده کوچولو با شنل سرخ، میان دو کندل سفید، یک گیاه اهلی و یک گیاه وحشی روی سیاره‌ای کوچک" fetchpriority="high"></picture>
+    <div id="stars"></div>
+    <div class="title">
+      <h1>شازده کوچولو</h1>
+      <div class="subtitle"><i></i><span>در سرزمین کندل‌ها</span><i></i></div>
+      <svg class="shine sh1"><use href="#spark"/></svg><svg class="shine sh2"><use href="#spark"/></svg><svg class="shine sh3"><use href="#spark"/></svg>
+    </div>
+    <button class="primary" id="start"><svg><use href="#play"/></svg>شروع بازی</button>
+    <button class="glass help" id="how"><svg><use href="#book"/></svg>راهنمای بازی</button>
+  </div>
+  <div id="leftTools" class="corner">
+    <button id="pauseBtn" class="glass disc" title="مکث" aria-label="مکث" hidden><svg><use href="#pause"/></svg></button>
+    <button id="sound" class="glass disc" title="صدا" aria-label="صدا" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+    <button id="fullscreen" class="glass disc" aria-label="تمام‌صفحه" title="تمام‌صفحه"><svg><use href="#expand"/></svg></button>
+  </div>
+  <div class="glass badge" id="record"><svg class="color"><use href="#cup"/></svg>رکورد <b id="best">۰</b></div>
+  <div id="hud" hidden>
+    <div class="glass badge" id="wallet" aria-live="polite"><svg class="color"><use href="#coin"/></svg><b id="coins">۱۰</b></div>
+    <div id="timer" class="glass"><svg><use href="#clock"/></svg><b id="time" dir="ltr">۰۱:۰۰</b></div>
+    <div id="controls">
+      <button id="left" class="glass disc move" aria-label="حرکت به چپ"><svg><use href="#east"/></svg></button>
+      <button id="right" class="glass disc move" aria-label="حرکت به راست"><svg><use href="#east"/></svg></button>
+    </div>
+    <div id="hint">برای حرکت، یکی از دو جهت را نگه دار</div>
+    <div id="joystick" hidden><i></i></div>
+    <div id="alarm"></div>
+  </div>
+  <section id="quizPanel" class="overlay" hidden>
+    <div class="panel quiz" role="dialog" aria-modal="true" aria-labelledby="question">
+      <div class="quizHead"><b id="category"></b><span id="qnum"></span></div>
+      <div class="bar"><i id="progress"></i></div>
+      <h2 id="question"></h2>
+      <div id="answers"></div>
+      <small><svg><use href="#pause"/></svg>زمان بازی تا پایان پرسش متوقف است</small>
+    </div>
+  </section>
+  <section id="response" class="panel" hidden role="status">
+    <div class="row"><strong id="verdict"></strong><span id="score" dir="ltr"></span></div>
+    <div id="explain"></div>
+    <button id="go">ادامهٔ مسیر <svg><use href="#play"/></svg></button>
+  </section>
+  <section class="overlay" id="menu" hidden>
+    <div class="panel menu" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <h2 id="pauseTitle">کمی استراحت</h2>
+      <button class="primary" id="resume"><svg><use href="#play"/></svg>ادامهٔ بازی</button>
+      <button class="secondary" id="review"><svg><use href="#book"/></svg>راهنمای بازی</button>
+      <button class="secondary" id="restart"><svg><use href="#ico-restart"/></svg>شروع دوباره</button>
+      <button class="plain" id="quit">بازگشت به خانه</button>
+    </div>
+  </section>
+  <section class="overlay" id="manual" hidden>
+    <div class="panel manual" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <button id="closeGuide" class="disc glass" aria-label="بستن"><svg><use href="#close"/></svg></button>
+      <h2 id="guideTitle">راهنمای بازی</h2>
+      <p>با ۱۰ سکه راه می‌افتی. یک دقیقه وقت داری کندل‌های سفید را پیدا کنی و با جواب درست، آن‌ها را به گیاه اهلی تبدیل کنی.</p>
+      <div class="rule"><span class="mini white"></span><span>با کلیدهای چپ و راست یا A و D حرکت کن. روی موبایل، دکمهٔ جهت را نگه دار یا انگشتت را روی سیاره بکش.</span></div>
+      <div class="rule"><span class="mini green"></span><span>به هر کندل که برسی، زمان بازی می‌ایستد. برای انتخاب یکی از سه پاسخ، ۱۰ ثانیه فرصت داری.</span></div>
+      <div class="rule"><span class="mini red"></span><span>اگر اشتباه جواب بدهی یا فرصتت تمام شود، کندل به گیاه وحشی تبدیل می‌شود. فقط وقتی از آن دور شوی و برگردی، گازت می‌گیرد.</span></div>
+      <div class="costs"><span>درست <b dir="ltr">+۳</b></span><span>اشتباه <b dir="ltr">−۲</b></span><span>بی‌پاسخ <b dir="ltr">−۱</b></span><span>گاز <b dir="ltr">−۱</b></span></div>
+      <p class="note">اگر سکه‌هایت از صفر کمتر شود، بازی تمام می‌شود. موجودی پایان بازی، امتیاز توست.</p>
+      <button id="understood" class="primary">فهمیدم</button>
+    </div>
+  </section>
+  <section id="finish" hidden>
+    <div class="panel finish">
+      <button id="home" class="disc glass" aria-label="خانه"><svg><use href="#homeico"/></svg></button>
+      <div id="why"></div><h2 id="rank"></h2>
+      <div class="total"><svg class="color"><use href="#coin"/></svg><b id="total" dir="ltr"></b> سکه</div>
+      <div class="stats"><span>گیاه اهلی<b id="roses"></b></span><span>گیاه وحشی<b id="reds"></b></span><span>دقت<b id="accuracy"></b></span></div>
+      <div id="high"></div>
+      <button id="again" class="primary"><svg><use href="#ico-restart"/></svg>بازی دوباره</button>
+      <div class="share"><a id="save" class="secondary" download="Candleland.png"><svg><use href="#download"/></svg>ذخیرهٔ کارت</a><button id="share" class="secondary"><svg><use href="#ico-share"/></svg>اشتراک‌گذاری</button></div>
+    </div>
+  </section>
+  <section class="overlay" id="cardPanel" hidden>
+    <div class="panel export" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+      <button id="closeCard" class="disc glass" aria-label="بستن کارت"><svg><use href="#close"/></svg></button>
+      <h2 id="cardTitle">کارت رکورد</h2>
+      <div id="pic"><img id="preview" alt="تصویر کارت رکورد با امتیاز و سیارهٔ این بازی" draggable="true"></div>
+      <p id="cardNote" role="status"></p>
+      <textarea id="caption" rows="3" aria-label="متن رکورد" readonly></textarea>
+      <div class="cardControls">
+        <a id="getPng" class="secondary" download="Candleland.png"><svg><use href="#download"/></svg>دانلود تصویر</a>
+        <button id="copyText" class="secondary">کپی متن</button>
+        <button id="copyPic" class="secondary">کپی تصویر</button>
+        <button id="native" class="secondary"><svg><use href="#ico-share"/></svg>اشتراک‌گذاری</button>
+      </div>
+    </div>
+  </section>
+  <div id="toast" role="status" hidden></div>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
